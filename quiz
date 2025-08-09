@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sevgilimle Quiz 💖</title>
+<style>
+    body {
+        font-family: 'Comic Sans MS', cursive;
+        background-color: #ffe6f0;
+        text-align: center;
+        padding: 20px;
+        color: #d63384;
+    }
+    #question {
+        font-size: 1.5em;
+        margin: 20px 0;
+    }
+    .btn {
+        display: inline-block;
+        padding: 10px 20px;
+        margin: 10px;
+        border: none;
+        border-radius: 20px;
+        font-size: 1.2em;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+    }
+    .btn:hover {
+        transform: scale(1.1);
+    }
+    .yes {
+        background-color: #ff80b3;
+        color: white;
+    }
+    .no {
+        background-color: #ff4d6d;
+        color: white;
+    }
+    #image {
+        width: 200px;
+        height: auto;
+        margin: 20px 0;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(255,0,100,0.4);
+    }
+    .hearts {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 999;
+    }
+    .heart {
+        position: absolute;
+        font-size: 24px;
+        color: #ff4d6d;
+        animation: floatUp 3s ease forwards;
+    }
+    @keyframes floatUp {
+        0% {transform: translateY(100vh) scale(1);}
+        100% {transform: translateY(-10vh) scale(1.5); opacity: 0;}
+    }
+</style>
+</head>
+<body>
+
+<!-- Arka planda şarkı -->
+<div id="music-container" style="display:none;">
+  <iframe
+    width="0"
+    height="0"
+    src="https://www.youtube.com/embed/TmBPNdaPBmo?autoplay=1&loop=1&playlist=TmBPNdaPBmo"
+    allow="autoplay"
+  ></iframe>
+</div>
+
+<h1>💖 Aşk Quizimiz 💖</h1>
+<div id="quiz">
+    <div id="question"></div>
+    <img id="image" src="" alt="">
+    <br>
+    <button class="btn yes" onclick="checkAnswer(true)" id="btn1"></button>
+    <button class="btn no" onclick="checkAnswer(false)" id="btn2"></button>
+</div>
+<div id="result" style="display:none; font-size:2em; margin-top:20px;">❤️ Sudişimmm ❤️</div>
+
+<div class="hearts" id="hearts"></div>
+
+<script>
+const quizData = [
+    {q: "Çiğköfte mi? Mantı mı?", img: "https://i.imgur.com/Fo8mZkS.png", answer: "Mantı", options: ["Çiğköfte", "Mantı"]},
+    {q: "Mantı mı? Serpme Kahvaltı mı?", img: "https://i.imgur.com/JkIjzJm.png", answer: "Mantı", options: ["Mantı", "Serpme Kahvaltı"]},
+    {q: "Mantı mı? Patates Kızartması mı?", img: "https://i.imgur.com/0uZBk1e.png", answer: "Mantı", options: ["Mantı", "Patates"]},
+    {q: "Mantı mı? Pizza mı?", img: "https://i.imgur.com/sxTV2rD.png", answer: "PİZZA", options: ["Mantı", "PİZZA"]},
+    {q: "Pizza mı? Yaprak Sarma mı?", img: "https://i.imgur.com/6G0nUXb.png", answer: "PİZZA", options: ["PİZZA", "Yaprak Sarma"]},
+    {q: "Pizza mı? Kuymak mı?", img: "https://i.imgur.com/oHLoB2k.png", answer: "KUYMAK", options: ["PİZZA", "KUYMAK"]},
+    {q: "Kuymak mı? Döner mi?", img: "https://i.imgur.com/XXzAVoe.png", answer: "KUYMAK", options: ["KUYMAK", "Döner"]},
+    {q: "Kuymak mı? Kanat mı?", img: "https://i.imgur.com/2bbmRb2.png", answer: "KUYMAK", options: ["KUYMAK", "Kanat"]},
+    {q: "Kuymak mı? Hamburger mi?", img: "https://i.imgur.com/cw0N9wk.png", answer: "HAMBURGER", options: ["KUYMAK", "HAMBURGER"]},
+    {q: "Hamburger mi? SUDE Mİ?", img: "https://i.imgur.com/YlwkFck.png", answer: "SUDİŞİMMMMMMMMMMMM", options: ["Hamburger", "SUDİŞİMMMMMMMMMMMM"]}
+];
+
+let currentQuestion = 0;
+
+function loadQuestion() {
+    document.getElementById("question").innerText = quizData[currentQuestion].q;
+    document.getElementById("image").src = quizData[currentQuestion].img;
+    document.getElementById("btn1").innerText = quizData[currentQuestion].options[0];
+    document.getElementById("btn2").innerText = quizData[currentQuestion].options[1];
+}
+
+function checkAnswer(isFirstButton) {
+    let selected = isFirstButton ? quizData[currentQuestion].options[0] : quizData[currentQuestion].options[1];
+    if (selected.toLowerCase() === quizData[currentQuestion].answer.toLowerCase()) {
+        showHearts();
+        currentQuestion++;
+        if (currentQuestion < quizData.length) {
+            setTimeout(loadQuestion, 1000);
+        } else {
+            document.getElementById("quiz").style.display = "none";
+            document.getElementById("result").style.display = "block";
+            showHearts();
+            showHearts();
+            showHearts();
+        }
+    } else {
+        alert("Yanlış cevap aşkım 💔 Tekrar dene 😘");
+    }
+}
+
+// Kalp animasyonu
+function showHearts() {
+    const heartsContainer = document.getElementById("hearts");
+    for (let i = 0; i < 10; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (2 + Math.random() * 2) + "s";
+        heartsContainer.appendChild(heart);
+        setTimeout(() => heart.remove(), 3000);
+    }
+}
+
+// Sayfa açıldığında müzik başlasın
+window.onload = function() {
+    document.getElementById("music-container").style.display = "block";
+    loadQuestion();
+}
+</script>
+
+</body>
+</html>
